@@ -1,0 +1,27 @@
+// routes/AppRoutes.jsx
+import { Routes, Route } from 'react-router-dom';
+import Dashboard from '../components/Dashboard';
+import DriverList from '../components/Drivers/DriverList';
+import DriverForm from '../components/Drivers/DriverForm';
+import CourseList from '../components/Courses/CourseList';
+import VehicleList from '../components/Vehicles/VehicleList';
+import InspectionList from '../components/Inspections/InspectionList';
+import UserList from '../components/Users/UserList';
+import Header from '../components/Header';
+
+export default function AppRoutes() {
+  return (
+    <>
+      <Header />
+      <Routes>
+        <Route path="/" element={<Dashboard />} />
+        <Route path="/drivers" element={<DriverList />} />
+        <Route path="/drivers/:id" element={<DriverForm />} />
+        <Route path="/courses" element={<CourseList />} />
+        <Route path="/vehicles" element={<VehicleList />} />
+        <Route path="/inspections" element={<InspectionList />} />
+        <Route path="/users" element={<UserList />} />
+      </Routes>
+    </>
+  );
+}
