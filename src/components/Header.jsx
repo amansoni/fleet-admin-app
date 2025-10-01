@@ -24,6 +24,7 @@ const links = [
   { to: '/vehicles', label: 'Vehicles' },
   { to: '/inspections', label: 'Inspections' },
   { to: '/users', label: 'Users' },
+  { to: '/settings', label: 'Settings' },
 ];
 
 function Header() {

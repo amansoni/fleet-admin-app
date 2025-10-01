@@ -5,6 +5,7 @@ import SchoolIcon from '@mui/icons-material/School';
 import DriverIcon from '@mui/icons-material/Badge';
 import FactCheckIcon from '@mui/icons-material/FactCheck';
 import UsersIcon from '@mui/icons-material/Group';
+import SettingsIcon from '@mui/icons-material/Settings';
 
 export const navIcons = {
   '/': <DashboardIcon />,
@@ -13,4 +14,5 @@ export const navIcons = {
   '/vehicles': <BusIcon />,
   '/inspections': <FactCheckIcon />,
   '/users': <UsersIcon />,
+  '/settings': <SettingsIcon />,
 };

@@ -8,6 +8,7 @@ import VehicleList from '../components/Vehicles/VehicleList';
 import InspectionsDashboard from '../components/Inspections/InspectionsDashboard';
 import UserList from '../components/Users/UserList';
 import Header from '../components/Header';
+import SettingsList from '../pages/SettingsList';
 
 export default function AppRoutes() {
   return (
@@ -19,8 +20,9 @@ export default function AppRoutes() {
         <Route path="/drivers/:id" element={<DriverForm />} />
         <Route path="/courses" element={<CourseList />} />
         <Route path="/vehicles" element={<VehicleList />} />
-  <Route path="/inspections" element={<InspectionsDashboard />} />
+        <Route path="/inspections" element={<InspectionsDashboard />} />
         <Route path="/users" element={<UserList />} />
+        <Route path="/settings" element={<SettingsList />} />
       </Routes>
     </>
   );
