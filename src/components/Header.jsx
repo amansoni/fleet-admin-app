@@ -1,50 +1,24 @@
 // Header.jsx
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-
-const navStyle = {
-  display: 'flex',
-  justifyContent: 'space-between',
-  alignItems: 'center',
-  padding: '1rem 2rem',
-  background: '#222',
-  color: '#fff',
-  position: 'relative',
-};
-
-const linkStyle = {
-  color: '#fff',
-  textDecoration: 'none',
-  margin: '0 1rem',
-  fontWeight: 'bold',
-  fontSize: '1rem',
-  display: 'block',
-};
-
-const menuStyle = {
-  display: 'flex',
-  flexDirection: 'row',
-};
-
-const hamburgerStyle = {
-  display: 'none',
-  flexDirection: 'column',
-  cursor: 'pointer',
-  marginLeft: '1rem',
-};
-
-const mobileMenuStyle = {
-  position: 'absolute',
-  top: '100%',
-  right: 0,
-  background: '#222',
-  boxShadow: '0 2px 8px rgba(0,0,0,0.15)',
-  zIndex: 10,
-  minWidth: '180px',
-  padding: '1rem 0',
-};
+import { Link, useLocation } from 'react-router-dom';
+import AppBar from '@mui/material/AppBar';
+import Toolbar from '@mui/material/Toolbar';
+import Typography from '@mui/material/Typography';
+import IconButton from '@mui/material/IconButton';
+import MenuIcon from '@mui/icons-material/Menu';
+import Brightness4Icon from '@mui/icons-material/Brightness4';
+import Brightness7Icon from '@mui/icons-material/Brightness7';
+import Drawer from '@mui/material/Drawer';
+import List from '@mui/material/List';
+import ListItem from '@mui/material/ListItem';
+import ListItemButton from '@mui/material/ListItemButton';
+import ListItemText from '@mui/material/ListItemText';
+import Box from '@mui/material/Box';
+import { useThemeMode } from '../ThemeProvider';
+import { navIcons } from './navIcons';
 
 const links = [
+  { to: '/', label: 'Dashboard' },
   { to: '/drivers', label: 'Drivers' },
   { to: '/courses', label: 'Courses' },
   { to: '/vehicles', label: 'Vehicles' },
@@ -53,51 +27,95 @@ const links = [
 ];
 
 function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  React.useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth > 768 && menuOpen) setMenuOpen(false);
-    };
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, [menuOpen]);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const { mode, toggleTheme } = useThemeMode();
+  const location = useLocation();
 
   return (
-    <nav style={navStyle}>
-      <span style={{ fontWeight: 'bold', fontSize: '1.2rem' }}>Fleet Manager</span>
-      <div className="desktop-menu" style={{ ...menuStyle, display: window.innerWidth > 768 ? 'flex' : 'none' }}>
-        {links.map(link => (
-          <Link key={link.to} to={link.to} style={linkStyle}>{link.label}</Link>
-        ))}
-      </div>
-      <div
-        className="hamburger"
-        style={{ ...hamburgerStyle, display: window.innerWidth <= 768 ? 'flex' : 'none' }}
-        onClick={() => setMenuOpen(!menuOpen)}
-        aria-label="Toggle menu"
-        tabIndex={0}
-        role="button"
-      >
-        <div style={{ width: 25, height: 3, background: '#fff', margin: '4px 0', borderRadius: 2 }} />
-        <div style={{ width: 25, height: 3, background: '#fff', margin: '4px 0', borderRadius: 2 }} />
-        <div style={{ width: 25, height: 3, background: '#fff', margin: '4px 0', borderRadius: 2 }} />
-      </div>
-      {menuOpen && (
-        <div className="mobile-menu" style={mobileMenuStyle}>
-          {links.map(link => (
-            <Link
-              key={link.to}
-              to={link.to}
-              style={{ ...linkStyle, margin: '1rem' }}
-              onClick={() => setMenuOpen(false)}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </div>
-      )}
-    </nav>
+    <AppBar position="sticky" color="primary" elevation={2}>
+      <Toolbar>
+        <Typography variant="h6" sx={{ flexGrow: 1, fontWeight: 'bold' }}>
+          Fleet Manager
+        </Typography>
+        <Box sx={{ display: { xs: 'none', md: 'flex' }, gap: 2 }}>
+          {links.map(link => {
+            const isActive = location.pathname === link.to;
+            const fontColor = mode === 'dark' ? '#fff' : '#FFD700';
+            return (
+              <Box key={link.to} sx={{ display: 'flex', alignItems: 'center' }}>
+                <Link
+                  to={link.to}
+                  style={{ textDecoration: 'none' }}
+                >
+                  <Box
+                    sx={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      px: 1.5,
+                      py: 0.5,
+                      borderRadius: 2,
+                      color: fontColor,
+                      fontWeight: isActive ? 'bold' : 'normal',
+                      textDecoration: isActive ? 'underline' : 'none',
+                      borderBottom: isActive ? '2px solid' : 'none',
+                      transition: 'background 0.2s',
+                      '&:hover': {
+                        backgroundColor: 'action.hover',
+                        textDecoration: 'underline',
+                        color: fontColor,
+                      },
+                    }}
+                  >
+                    <Box sx={{ mr: 1, display: 'flex', alignItems: 'center', color: fontColor }}>{navIcons[link.to]}</Box>
+                    <Typography variant="body1" sx={{ fontWeight: isActive ? 'bold' : 'normal', color: fontColor }}>{link.label}</Typography>
+                  </Box>
+                </Link>
+              </Box>
+            );
+          })}
+        </Box>
+        <IconButton sx={{ ml: 1 }} onClick={toggleTheme} color="inherit">
+          {mode === 'dark' ? <Brightness7Icon /> : <Brightness4Icon />}
+        </IconButton>
+        <IconButton
+          edge="end"
+          color="inherit"
+          aria-label="menu"
+          sx={{ display: { md: 'none' } }}
+          onClick={() => setDrawerOpen(true)}
+        >
+          <MenuIcon />
+        </IconButton>
+        <Drawer anchor="right" open={drawerOpen} onClose={() => setDrawerOpen(false)}>
+          <Box sx={{ width: 220 }} role="presentation" onClick={() => setDrawerOpen(false)}>
+            <List>
+              {links.map(link => {
+                const isActive = location.pathname === link.to;
+                const fontColor = mode === 'dark' ? '#fff' : '#FFD700';
+                return (
+                  <ListItem key={link.to} disablePadding>
+                    <ListItemButton component={Link} to={link.to} selected={isActive} sx={{
+                      fontWeight: isActive ? 'bold' : 'normal',
+                      textDecoration: isActive ? 'underline' : 'none',
+                      borderBottom: isActive ? '2px solid' : 'none',
+                      color: fontColor,
+                      '&:hover': {
+                        backgroundColor: 'action.hover',
+                        textDecoration: 'underline',
+                        color: fontColor,
+                      },
+                    }}>
+                      <Box sx={{ mr: 1, color: fontColor }}>{navIcons[link.to]}</Box>
+                      <ListItemText primary={link.label} sx={{ color: fontColor }} />
+                    </ListItemButton>
+                  </ListItem>
+                );
+              })}
+            </List>
+          </Box>
+        </Drawer>
+      </Toolbar>
+    </AppBar>
   );
 }
 

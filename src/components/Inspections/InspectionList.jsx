@@ -1,8 +1,9 @@
 // InspectionList.jsx
 import React from 'react';
+import InspectionSheetList from './InspectionSheetList';
 
 const InspectionList = () => {
-  return <div>Inspection List</div>;
+  return <InspectionSheetList />;
 };
 
 export default InspectionList;

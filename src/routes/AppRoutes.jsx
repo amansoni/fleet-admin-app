@@ -5,7 +5,7 @@ import DriverList from '../components/Drivers/DriverList';
 import DriverForm from '../components/Drivers/DriverForm';
 import CourseList from '../components/Courses/CourseList';
 import VehicleList from '../components/Vehicles/VehicleList';
-import InspectionList from '../components/Inspections/InspectionList';
+import InspectionsDashboard from '../components/Inspections/InspectionsDashboard';
 import UserList from '../components/Users/UserList';
 import Header from '../components/Header';
 
@@ -19,7 +19,7 @@ export default function AppRoutes() {
         <Route path="/drivers/:id" element={<DriverForm />} />
         <Route path="/courses" element={<CourseList />} />
         <Route path="/vehicles" element={<VehicleList />} />
-        <Route path="/inspections" element={<InspectionList />} />
+  <Route path="/inspections" element={<InspectionsDashboard />} />
         <Route path="/users" element={<UserList />} />
       </Routes>
     </>
